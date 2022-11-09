@@ -118,6 +118,9 @@ Options:
   --sync                   Forces a sync regardless of cache status
   --github-token TEXT      GitHub access token  [env var: GITHUB_TOKEN;
                            required]
+  --github-url TEXT        GitHub Base URL as:'https://hostname/api/v3', if
+                           not set here will load from ENV VAR named in snyk-
+                           sync.yaml  [env var: GITHUB_URL]
   --help                   Show this message and exit.
 
 Commands:
@@ -166,8 +169,18 @@ docker push ghcr.io/snyk-playground/snyk-sync:latest
 ```
 docker pull ghcr.io/snyk-playground/snyk-sync:latest
 docker tag ghcr.io/snyk-playground/snyk-sync:latest snyk-sync:latest
-docker run --rm -it -e GITHUB_TOKEN -e SNYK_TOKEN -v "${PWD}":/runtime snyk-sync:latest --sync target
+docker run --rm -it -e GITHUB_TOKEN -e SNYK_TOKEN -v "${PWD}":/runtime snyk-sync:latest --sync targets
 ```
+
+### Using a custom github url for Github Enterprise
+
+A custom url can be set as an evironment variable: `export GITHUB_URL=https://hostname/api/v3`
+
+ ```
+ docker run --rm -it -e GITHUB_TOKEN -e SNYK_TOKEN -e GITHUB_URL -v "${PWD}":/runtime snyk-sync:latest --sync targets
+ ```
+
+ If environment variable not set, default (github.com) will be used. `github_url_env_name: GITHUB_URL` can be set in `snyk-sync.yml` to force checking for the custom url.
 
 ### Using a custom CA Root Certificate / proxies
 

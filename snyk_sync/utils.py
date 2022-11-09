@@ -68,8 +68,6 @@ def newer(cached: str, remote: str) -> bool:
     cache_ts = datetime.strptime(cached, "%Y-%m-%d %H:%M:%S")
     remote_ts = datetime.strptime(remote, "%Y-%m-%d %H:%M:%S")
 
-    # print(cache_ts, remote_ts)
-
     return bool(remote_ts < cache_ts)
 
 
@@ -231,7 +229,7 @@ def default_settings(
         if token_env_name in environ.keys():
             token = environ[token_env_name]
         else:
-            raise Exception(f"Environment Variable {token_env_name} for {name}is not set properly and required")
+            raise Exception(f"Environment Variable {token_env_name} for {name} is not set properly and required")
 
         return token
 
@@ -242,9 +240,24 @@ def default_settings(
         if token_env_name in environ.keys():
             token = environ[token_env_name]
         else:
-            raise Exception(f"Environment Variable {token_env_name} for {name}is not set properly and required")
+            raise Exception(f"Environment Variable {token_env_name} for {name} is not set properly and required")
 
         return token
+
+    if name == "github_url":
+
+        #if github_url_env_name not specified in snyk-snyc.yml, don't force check on env variable
+        if 'github_url_env_name' not in s.keys():
+            return None
+
+        github_url_env_name = s["github_url_env_name"]
+
+        if github_url_env_name in environ.keys():
+            github_url = environ[github_url_env_name]
+        else:
+            raise Exception(f"Environment Variable {github_url_env_name} for {name} is not set properly and required")
+
+        return github_url
 
     if name == "default_org":
         return s["default"]["orgName"]
